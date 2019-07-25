@@ -69,11 +69,13 @@ vcc app是vcc的手机端钱包。
 如果未搭建ETH节点，gvc启动选项可以参考以下启动指令：
 
 ```
-nohup ./gvc --rpc --ws --rpcapi "db,eth,net,personal,web3,txpool" --rpccorsdomain "*" --wsorigins="*" --syncmode full --allow-insecure-unlock &
+nohup ./gvc --rpc --ws --rpcapi "db,eth,net,personal,web3,txpool" --rpccorsdomain "*" --wsorigins="*" --syncmode fast --allow-insecure-unlock &
 ```
 
-注意：--allow-insecure-unlock 选项是打开rpc 中account权限指令。
+注意：
+1. --allow-insecure-unlock 选项是打开rpc 中account权限指令。
 如果rpc中用到 personal.lockAccount,或者personal.unlockAccount，必须加上该选项。
+2. 同步模式请用fast模式同步，这样意外退出之后，不会出现区块同步异常
 
 ##### step 2.使用web3 rpc-api 接入并验证数据
 
